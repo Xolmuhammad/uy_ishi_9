@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="alert alert-danger shadow text-center">
+    <h4>Diqqat!</h4>
+    <p>Haqiqatdan ham <strong>{{ car.brand }} {{ car.model }}</strong>ni o'chirmoqchimisiz?</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Ha, o'chirilsin</button>
+        <a href="{% url 'car_detail' car.id %}" class="btn btn-secondary">Yo'q, qaytish</a>
+    </form>
+</div>
+{% endblock %}
